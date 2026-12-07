@@ -27,12 +27,16 @@ export STABLE_DIFFUSION_REPO="https://github.com/w-e-w/stablediffusion.git"
 # - blendmodes==2022 requires Pillow<10, update to 2024+ which works with Pillow 10+
 # - tokenizers <0.14 has no Python 3.12 wheel, allow newer versions
 # - transformers==4.30.2 requires tokenizers<0.14, update to compatible version
+# - scikit-image 0.21.0 has no Python 3.12 wheel, and its sdist build fails
+#   because pythran generates C++14 while building against a C++17 stdlib.
+#   0.22.0 is the first release with Python 3.12 wheels.
 PYTHON_VERSION=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
 if [ "$PYTHON_VERSION" == "3.12" ]; then
     sed -i '/^Pillow/d' requirements_versions.txt
     sed -i 's/^blendmodes.*/blendmodes>=2024/' requirements_versions.txt
     sed -i 's/^tokenizers.*/tokenizers>=0.14/' requirements_versions.txt
     sed -i 's/^transformers.*/transformers>=4.36/' requirements_versions.txt
+    sed -i 's/^scikit-image.*/scikit-image==0.22.0/' requirements_versions.txt
 fi
 
 pip3 install -r requirements_versions.txt
@@ -91,9 +95,10 @@ pip3 install -r requirements.txt
 # other dependencies
 pip3 install protobuf==3.20.0
 
-# Pin mediapipe to a version that has the legacy solutions API (needed by controlnet_aux)
-# and is compatible with protobuf 3.20.x
-pip3 install mediapipe==0.10.14
+# Pin mediapipe to a version that has the legacy solutions API (needed by
+# controlnet_aux). 0.10.14 and earlier have been removed from PyPI, so 0.10.18
+# is the oldest release still published that keeps the solutions API.
+pip3 install mediapipe==0.10.18
 
 # Fix numpy binary incompatibility with scikit-image
 pip3 install --force-reinstall --no-cache-dir scikit-image
