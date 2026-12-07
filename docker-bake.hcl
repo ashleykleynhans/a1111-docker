@@ -84,9 +84,11 @@ target "cu124-py312" {
     args = {
         RELEASE                      = "${RELEASE}"
         BASE_IMAGE                   = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.12-cuda12.4.1-torch2.6.0"
-        INDEX_URL                    = "https://download.pytorch.org/whl/cu124"
-        TORCH_VERSION                = "2.6.0+cu124"
-        XFORMERS_VERSION             = "0.0.29.post3"
+        # torch 2.7.1 only ships cu126 wheels; they bundle their own CUDA
+        # runtime and run on the cuda12.4.1 base image.
+        INDEX_URL                    = "https://download.pytorch.org/whl/cu126"
+        TORCH_VERSION                = "2.7.1+cu126"
+        XFORMERS_VERSION             = "0.0.31.post1"
         WEBUI_VERSION                = "v${RELEASE}"
         APP_MANAGER_VERSION          = "${APP_MANAGER_VERSION}"
         CIVITAI_DOWNLOADER_VERSION   = "${CIVITAI_DOWNLOADER_VERSION}"
