@@ -46,7 +46,17 @@ python3 -c "from launch import prepare_environment; prepare_environment()" --ski
 git clone https://github.com/Mikubill/sd-webui-controlnet.git extensions/sd-webui-controlnet
 git clone --depth=1 https://github.com/deforum-art/sd-webui-deforum.git extensions/deforum
 git clone --depth=1 https://github.com/ashleykleynhans/a1111-sd-webui-locon.git extensions/a1111-sd-webui-locon
-git clone --depth=1 https://codeberg.org/Gourieff/sd-webui-reactor.git extensions/sd-webui-reactor
+
+# Codeberg returns 504s often enough to fail builds, so retry the clone instead
+# of rebuilding from an earlier layer each time.
+for attempt in 1 2 3 4 5; do
+    git clone --depth=1 https://codeberg.org/Gourieff/sd-webui-reactor.git extensions/sd-webui-reactor && break
+    rm -rf extensions/sd-webui-reactor
+    echo "ReActor clone failed (attempt ${attempt}), retrying in $((attempt * 30))s"
+    sleep $((attempt * 30))
+done
+test -d extensions/sd-webui-reactor
+
 git clone --depth=1 https://github.com/zanllp/sd-webui-infinite-image-browsing.git extensions/infinite-image-browsing
 git clone --depth=1 https://github.com/Uminosachi/sd-webui-inpaint-anything.git extensions/inpaint-anything
 git clone --depth=1 https://github.com/Bing-su/adetailer.git extensions/adetailer
