@@ -15,7 +15,7 @@ variable "RELEASE" {
 }
 
 variable "RELEASE_SUFFIX" {
-    default = ".post9"
+    default = ".post10"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {
@@ -23,15 +23,15 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "2.4.19"
+    default = "2.7.0"
 }
 
 variable "APP_MANAGER_VERSION" {
-    default = "1.3.1"
+    default = "2.0.3"
 }
 
 variable "CIVITAI_DOWNLOADER_VERSION" {
-    default = "3.0.0"
+    default = "3.1.0"
 }
 
 variable "CONTROLNET_COMMIT" {
@@ -104,8 +104,8 @@ target "cu128-py311" {
         RELEASE                      = "${RELEASE}"
         BASE_IMAGE                   = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.11-cuda12.8.1-torch2.9.1"
         INDEX_URL                    = "https://download.pytorch.org/whl/cu128"
-        TORCH_VERSION                = "2.9.1+cu128"
-        XFORMERS_VERSION             = "0.0.33"
+        TORCH_VERSION                = "2.11.0+cu128"
+        XFORMERS_VERSION             = "0.0.35"
         WEBUI_VERSION                = "v${RELEASE}"
         APP_MANAGER_VERSION          = "${APP_MANAGER_VERSION}"
         CIVITAI_DOWNLOADER_VERSION   = "${CIVITAI_DOWNLOADER_VERSION}"
@@ -123,8 +123,8 @@ target "cu128-py312" {
         RELEASE                      = "${RELEASE}"
         BASE_IMAGE                   = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.12-cuda12.8.1-torch2.7.1"
         INDEX_URL                    = "https://download.pytorch.org/whl/cu128"
-        TORCH_VERSION                = "2.7.1+cu128"
-        XFORMERS_VERSION             = "0.0.31.post1"
+        TORCH_VERSION                = "2.11.0+cu128"
+        XFORMERS_VERSION             = "0.0.35"
         WEBUI_VERSION                = "v${RELEASE}"
         APP_MANAGER_VERSION          = "${APP_MANAGER_VERSION}"
         CIVITAI_DOWNLOADER_VERSION   = "${CIVITAI_DOWNLOADER_VERSION}"
