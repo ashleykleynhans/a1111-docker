@@ -13,6 +13,9 @@ ARG WEBUI_VERSION
 ARG CONTROLNET_COMMIT
 ARG CIVITAI_BROWSER_PLUS_VERSION
 
+# Expose xformers availability to pre_start.sh so it can toggle --xformers
+ENV XFORMERS_VERSION=${XFORMERS_VERSION}
+
 RUN /install.sh
 
 # Remove TensorFlow and related packages from base image system site-packages

@@ -8,12 +8,12 @@
 
 ## Available Image Variants
 
-| Docker Image Tag | CUDA | Python | Torch  | xformers     | RunPod                                                                      |
-|------------------|------|--------|--------|--------------|-----------------------------------------------------------------------------|
-| cu124-py311      | 12.4 | 3.11   | 2.6.0  | 0.0.29.post3 | [Deploy](https://console.runpod.io/deploy?template=ts8ze6urzh&ref=2xxro4sy) |
-| cu124-py312      | 12.4 | 3.12   | 2.6.0  | 0.0.29.post3 |                                                                             |
-| cu128-py311      | 12.8 | 3.11   | 2.11.0 | 0.0.35       | [Deploy](https://console.runpod.io/deploy?template=deou4y116a&ref=2xxro4sy) |
-| cu128-py312      | 12.8 | 3.12   | 2.11.0 | 0.0.35       |                                                                             |
+| Docker Image Tag | CUDA | Python | Torch  | xformers      | RunPod                                                                      |
+|------------------|------|--------|--------|---------------|-----------------------------------------------------------------------------|
+| cu124-py311      | 12.4 | 3.11   | 2.6.0  | 0.0.29.post3  | [Deploy](https://console.runpod.io/deploy?template=ts8ze6urzh&ref=2xxro4sy) |
+| cu124-py312      | 12.4 | 3.12   | 2.6.0  | 0.0.29.post3  |                                                                             |
+| cu128-py311      | 12.8 | 3.11   | 2.11.0 | not installed | [Deploy](https://console.runpod.io/deploy?template=deou4y116a&ref=2xxro4sy) |
+| cu128-py312      | 12.8 | 3.12   | 2.11.0 | not installed |                                                                             |
 
 ## Installs
 
@@ -25,7 +25,7 @@
 * [ControlNet extension](
   https://github.com/Mikubill/sd-webui-controlnet) v1.1.455
 * [After Detailer extension](
-  https://github.com/Bing-su/adetailer) v25.3.0
+  https://github.com/Bing-su/adetailer) v26.2.0
 * [ReActor extension](https://github.com/Gourieff/sd-webui-reactor)
 * [Deforum extension](https://github.com/deforum-art/sd-webui-deforum)
 * [Inpaint Anything extension](https://github.com/Uminosachi/sd-webui-inpaint-anything)

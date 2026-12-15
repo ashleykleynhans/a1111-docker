@@ -9,6 +9,24 @@ entries correspond to a Web UI version bump along with any base image, CUDA,
 Python, torch, xformers, extension or tooling changes that shipped alongside
 it.
 
+## [1.10.1.post11] - 2026-12-15
+
+### Updated
+
+- Build both cu128 images on the base images with torch 2.11.0 preinstalled.
+
+### Fixed
+
+- Do not install xformers or pass `--xformers` to A1111 on the cu128 variants.
+  xformers has no supported `memory_efficient_attention` kernels on Blackwell
+  GPUs (compute capability 12.x), which raised `NotImplementedError: No
+  operator found for memory_efficient_attention_forward`. A1111 falls back to
+  its built-in PyTorch attention optimization instead. xformers stays enabled
+  on the cu124 variants.
+- Strip `--xformers` from `/workspace/stable-diffusion-webui/webui-user.sh` at
+  startup when the image does not ship xformers, so workspaces synced from
+  earlier releases are fixed too.
+
 ## [1.10.1.post10] - 2026-12-15
 
 ### Updated

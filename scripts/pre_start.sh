@@ -145,6 +145,17 @@ fi
 # Add VENV_PATH to webui-user.sh
 sed -i "s|venv_dir=VENV_PATH|venv_dir=\"${VENV_PATH}\"|" /workspace/stable-diffusion-webui/webui-user.sh
 
+# Enable xformers only on images that ship it (CUDA 12.4). xformers has no
+# supported memory_efficient_attention kernels on Blackwell (compute
+# capability 12.x). This also fixes webui-user.sh synced from older images.
+WEBUI_USER_SH="/workspace/stable-diffusion-webui/webui-user.sh"
+if [ -f "${WEBUI_USER_SH}" ]; then
+    sed -i 's|--xformers ||g' "${WEBUI_USER_SH}"
+    if [ -n "${XFORMERS_VERSION}" ]; then
+        sed -i 's|--api |--api --xformers |' "${WEBUI_USER_SH}"
+    fi
+fi
+
 # Start application manager
 cd /app-manager
 npm start > /workspace/logs/app-manager.log 2>&1 &

@@ -14,9 +14,13 @@ source /venv/bin/activate
 # Upgrade pip and setuptools
 pip install --upgrade pip setuptools wheel
 
-# Install torch and xformers
+# Install torch
 pip3 install --no-cache-dir torch==${TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
-pip3 install --no-cache-dir xformers==${XFORMERS_VERSION} --index-url ${INDEX_URL}
+
+# Install xformers only on variants that enable it (CUDA 12.4)
+if [ -n "${XFORMERS_VERSION}" ]; then
+    pip3 install --no-cache-dir xformers==${XFORMERS_VERSION} --index-url ${INDEX_URL}
+fi
 
 # Install A1111
 # Use community fork since Stability-AI made their repo private
