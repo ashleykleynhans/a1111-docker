@@ -15,7 +15,7 @@ variable "RELEASE" {
 }
 
 variable "RELEASE_SUFFIX" {
-    default = ".post12"
+    default = ".post13"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {

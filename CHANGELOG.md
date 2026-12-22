@@ -9,6 +9,14 @@ entries correspond to a Web UI version bump along with any base image, CUDA,
 Python, torch, xformers, extension or tooling changes that shipped alongside
 it.
 
+## [1.10.1.post13] - 2026-12-22
+
+### Added
+
+- Allow extra A1111 command line arguments to be passed with the
+  `A1111_EXTRA_ARGS` environment variable. The value is appended to the default
+  arguments.
+
 ## [1.10.1.post12] - 2026-12-22
 
 ### Added

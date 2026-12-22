@@ -156,6 +156,7 @@ Replace `cu124-py311-1.10.1` with your preferred variant and version. See [Avail
 | JUPYTER_LAB_PASSWORD | Set a password for Jupyter lab                   | not set - no password  |
 | DISABLE_AUTOLAUNCH   | Disable Web UIs from launching automatically     | (not set)              |
 | DISABLE_SYNC         | Disable syncing if using a RunPod network volume | (not set)              |
+| A1111_EXTRA_ARGS     | Extra command line arguments for A1111             | (not set)              |
 
 ## Logs
 
