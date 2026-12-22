@@ -9,6 +9,17 @@ entries correspond to a Web UI version bump along with any base image, CUDA,
 Python, torch, xformers, extension or tooling changes that shipped alongside
 it.
 
+## [1.10.1.post12] - 2026-12-22
+
+### Added
+
+- Install the LoRA Block Weight extension, pinned to commit `d9a20b0`, so LoRA
+  strengths can be set per U-Net block with the `lbw=` prompt syntax.
+
+### Updated
+
+- Build on the 2.7.2 base images.
+
 ## [1.10.1.post11] - 2026-12-15
 
 ### Updated

@@ -15,7 +15,7 @@ variable "RELEASE" {
 }
 
 variable "RELEASE_SUFFIX" {
-    default = ".post11"
+    default = ".post12"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {
@@ -23,7 +23,7 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "2.7.0"
+    default = "2.7.2"
 }
 
 variable "APP_MANAGER_VERSION" {

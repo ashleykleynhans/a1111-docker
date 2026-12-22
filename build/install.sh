@@ -51,6 +51,11 @@ git clone https://github.com/Mikubill/sd-webui-controlnet.git extensions/sd-webu
 git clone --depth=1 https://github.com/deforum-art/sd-webui-deforum.git extensions/deforum
 git clone --depth=1 https://github.com/ashleykleynhans/a1111-sd-webui-locon.git extensions/a1111-sd-webui-locon
 
+# Pin LoRA Block Weight to the commit tested with A1111 1.10.1 and the Locon
+# extension. It is a single script with no extra dependencies.
+git clone https://github.com/hako-mikan/sd-webui-lora-block-weight.git extensions/sd-webui-lora-block-weight
+git -C extensions/sd-webui-lora-block-weight checkout d9a20b000a561c77e34c66fbe454f1ee8d8647b7
+
 # Codeberg returns 504s often enough to fail builds, so retry the clone instead
 # of rebuilding from an earlier layer each time.
 for attempt in 1 2 3 4 5; do
